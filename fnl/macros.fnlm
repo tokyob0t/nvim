@@ -3,21 +3,24 @@
 ;; Usage: (import-macros {: set! : map! : autocmd!} :macros)
 ;; extracted from https://github.com/nyoom-engineering/nyoom.nvim
 
+(fn type? [_type x]
+ (= (type x) _type))
+
 (fn nil? [x]
  "Returns true if the given value is nil, false otherwise."
- (= nil x))
+ (type? :nil x))
 
 (fn str? [x]
  "Returns true if the given value is a string, false otherwise."
- (= :string (type x)))
+ (type? :string x))
 
 (fn num? [x]
  "Returns true if the given value is a number, false otherwise."
- (= :number (type x)))
+ (type? :number x))
 
 (fn bool? [x]
  "Returns true if the given value is a boolean, false otherwise."
- (= :boolean (type x)))
+ (type? :boolean x))
 
 (fn true? [x]
  (and (bool? x) (= true x)))
