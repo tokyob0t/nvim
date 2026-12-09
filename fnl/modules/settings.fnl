@@ -13,7 +13,6 @@
 (set! shortmess+ :sWcI)
 (set! signcolumn "yes:2")
 (set! formatoptions [:q :j])
-(set! termguicolors)
 (set! nowrap)
 (set! cursorline)
 (set! statuscolumn "%C %s%l ")
@@ -44,6 +43,13 @@
 (set! linebreak)
 (set! breakindent)
 (set! scrolloff 4)
+
+(set! guifont "JetBrainsMono Nerd Font:h15")
+(let! neovide_padding_top 45)
+(let! neovide_padding_left 38)
+(let! neovide_padding_right 38)
+(let! neovide_padding_bottom 20)
+
 (set! fillchars {:diff "╱" :eob " " :horiz " " :msgsep "─" :vert " "})
 
 (set! listchars {:extends "»" :nbsp "␣" :precedes "«" :tab " ──" :trail "·"})
