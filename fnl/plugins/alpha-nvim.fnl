@@ -3,19 +3,19 @@
 (local icons (require :icons))
 
 (fn button [label sc ?keybind]
- (let [sc (: (sc:gsub "%s" "") :gsub :SPC :<leader>)]
+ (let [sc- (: (sc:gsub "%s" "") :gsub :SPC :<leader>)]
   {:type :button
    :val label
    :opts {:align_shortcut :right
           :cursor 5
           :hl :AlphaButtons
           :keymap (if ?keybind
-                      [:n sc ?keybind {:noremap true :silent true}])
+                      [:n sc- ?keybind {:noremap true :silent true}])
           :position :center
           :shortcut sc
           :text label
           :width 36}
-   :on_press #(let [key (vim.api.nvim_replace_termcodes sc true false true)]
+   :on_press #(let [key (vim.api.nvim_replace_termcodes sc- true false true)]
                (vim.api.nvim_feedkeys key :normal false))}))
 
 (local default
@@ -33,13 +33,13 @@
 
 (set default.header {:opts {:hl :Comment :position :center} :type :text :val default.ascii})
 
-(set default.buttons
- {:opts {:spacing 1}
-  :type :group
-  :val [(button (.. icons.common.search "  Find Files ") "    SPC ." :<cmd>FFFindFiles<CR>)
-        (button (.. icons.common.regex "  Find Word  ") "    SPC ," :<cmd>FFFuzzySearch<CR>)
-        (button (.. icons.common.lazy "  Lazy") "SPC l" :<cmd>Lazy<CR>)
-        (button (.. icons.common.plugin "  Mason  ") "SPC m" :<cmd>Mason<CR>)]})
+(set default.buttons {:opts {:spacing 1}
+                      :type :group
+                      :val [(button (.. icons.common.search "  Find Files") "    SPC ." :<cmd>FFFindFiles<CR>)
+                            (button (.. icons.common.regex "  Find Word") "    SPC ," :<cmd>FFFuzzySearch<CR>)
+                            (button (.. icons.common.lazy "  Lazy") "SPC l" :<cmd>Lazy<CR>)
+                            (button (.. icons.common.plugin "  Mason") "SPC m" :<cmd>Mason<CR>)
+                            (button (.. "" "  Keymaps") "SPC ?" :<cmd>WhichKey<CR>)]})
 
 (plugin+ goolord/alpha-nvim
  {:event :VimEnter
