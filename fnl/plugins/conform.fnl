@@ -1,4 +1,4 @@
-(import-macros {: command! : plugin+ : let!} :macros)
+(import-macros {: command! : let! : plugin+} :macros)
 
 (plugin+ :stevearc/conform.nvim
  {:cmd :ConformInfo
@@ -12,12 +12,12 @@
          :formatters {:kdlfmt {:append_args [:--kdl-version :v1]} :fennelfmt {:command :fennelfmt :args [:-]}}
          :formatters_by_ft {:c [:clang-format]
                             :c++ [:clang-format]
-                            :css [:prettierd]
+                            :css [:prettier]
                             :rust [:rustfmt]
                             :fennel [:fennelfmt]
                             :clojure [:cljfmt]
                             :go [:gofumpt :golines :goimports :goimports-reviser :gomodifytags]
-                            :html [:prettierd]
+                            :html [:prettier]
                             :javascript [:biome]
                             :astro [:biome]
                             :json [:biome]
@@ -26,8 +26,8 @@
                             :lua [:stylua]
                             :nix [:nixpkgs-fmt :nixfmt]
                             :python [:isort :autoflake :yapf]
-                            :sass [:prettierd]
-                            :scss [:prettierd]
+                            :sass [:prettier]
+                            :scss [:prettier]
                             :sh [:beautysh]
                             :sql [:sqlfmt :sleek]
                             :toml [:taplo]
