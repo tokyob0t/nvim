@@ -4,8 +4,6 @@
 
 (local lazy (install-plugin :lazy :folke/lazy.nvim :stable))
 
-(local cfg (vim.fn.stdpath :config))
-
 ;; set by init.lua when it boots from the hotpot cache; the fallback matches
 ;; where hotpot writes compiled output for a config-root context
 (local destination (or (. vim.g :hotpot_cache_dir)
@@ -15,16 +13,18 @@
 ;; requires them one by one straight from the cache, which is also the list the
 ;; bundle is built from, so there is a single source of truth for what exists
 (fn list-fennel-plugins []
- (let [bundle (require :utils.specsBundle)]
-  (or (bundle.load) (let [names (bundle.names)
-                          display-error #(vim.notify (.. "Failed to load plugin '" $1 "':\n" $2) vim.log.levels.ERROR)]
-                     (if (= 0 (length names))
-                         (do
-                          (vim.notify "No compiled plugin specs, run :HotpotSync" vim.log.levels.ERROR)
-                          [])
-                         (icollect [_ mod (ipairs names)]
-                          (let [(ok? plugin) (pcall require mod)]
-                           (if ok? plugin (display-error mod plugin)))))))))
+ (let [bundle (require :utils.specsBundle)
+       specs (bundle.load)]
+  (when specs
+   (lua "return specs"))
+  (let [names (bundle.names)
+        no-names? (= 0 (length names))]
+   (when no-names?
+    (vim.notify "No compiled plugin specs, run :HotpotSync" vim.log.levels.ERROR)
+    (lua "return {}"))
+   (icollect [_ mod (ipairs names)]
+    (let [(ok? plugin) (pcall require mod)]
+     (if ok? plugin (vim.notify (.. "Failed to load plugin '" mod "':\n" plugin) vim.log.levels.ERROR)))))))
 
 (lazy.setup {:change_detection {:enabled false}
              :checker {:enabled true :notify false}
