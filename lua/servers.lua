@@ -4,9 +4,11 @@ return {
     ruff = {}, -- Python
     -- pylsp = {},
     jedi_language_server = {},
+
     clojure_lsp = {},
     jsonls = {}, -- JSON
     ts_ls = {}, -- TypeScript/JavaScript
+    svelte = {},
     astro = {
         init_options = {
             typescript = {
@@ -34,6 +36,7 @@ return {
             })
         end,
     },
+    -- bacon_ls = {},
     rust_analyzer = {}, -- Rust
     -- perlpls = {}, -- Perl
     marksman = {}, -- Markdown
