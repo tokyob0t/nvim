@@ -683,8 +683,8 @@ These refine the guide for `/Users/tokyob0t/.config/nvim` (Neovim config,
   the first one, and multi-line tables put each key on its own line.
 - **Formatter.** `fennelfmt` is the gate: `fennelfmt --check fnl/**/*.fnl` before
   committing, `--fix` to apply. `.fennelfmt.fnl` also declares
-  `:extra-forms {:plugin! :body}` so `(plugin! repo {...})` indents its spec as a
-  body. `plugin!` is a macro of this repo (see §12), not upstream Fennel.
+  `:extra-forms {:plugin+ :body}` so `(plugin+ repo {...})` indents its spec as a
+  body. `plugin+` is a macro of this repo (see §12), not upstream Fennel.
 - **Quotes.** `quote_style = "AutoPreferSingle"` is Lua-only; Fennel strings use
   double quotes for content and `:colons` for opaque keys (FORM-10).
 - **Globals.** `flsproject.fnl` allows `vim` as a global. Do not add others; use

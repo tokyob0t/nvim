@@ -1,8 +1,8 @@
-(import-macros {: plugin! : autocmd!} :macros)
+(import-macros {: plugin+ : autocmd!} :macros)
 
 (local icons (require :icons))
 
-(plugin! nvim-tree/nvim-tree.lua
+(plugin+ nvim-tree/nvim-tree.lua
  {:dependencies [:nvim-tree/nvim-web-devicons]
   :cmd [:NvimTreeToggle :NvimTreeOpen :NvimTreeFocus :NvimTreeFindFile :NvimTreeCollapse]
   :keys [[:<leader>e :<cmd>NvimTreeToggle<CR>]]

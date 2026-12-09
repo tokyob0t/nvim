@@ -1,4 +1,4 @@
-(import-macros {: command! : custom-set-face! : plugin!} :macros)
+(import-macros {: command! : custom-set-face! : plugin+} :macros)
 
 (local default-titles [:Error :Warning :Notify])
 
@@ -44,7 +44,7 @@
    (vim.api.nvim_buf_set_extmark bufnr namespace ln 0 {:virt_text [[" " highlights.body]] :virt_text_pos :inline})
    (vim.api.nvim_buf_set_extmark bufnr namespace ln 0 {:virt_text [[" " highlights.body]] :virt_text_pos :right_align}))))
 
-(plugin! rcarriga/nvim-notify
+(plugin+ rcarriga/nvim-notify
  {:event [:VeryLazy :CmdlineEnter]
   :init (fn []
          (custom-set-face! :NotifyTRACETitle [] {:fg :red})

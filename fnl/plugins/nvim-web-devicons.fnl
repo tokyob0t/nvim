@@ -1,9 +1,9 @@
-(import-macros {: plugin!} :macros)
+(import-macros {: plugin+} :macros)
 
 ;; devicons is only needed once something asks for an icon (the winbar on a
 ;; real file, blink, nvim-tree). Keep it and the 1900 entry material table
 ;; out of the startup path.
-(plugin! nvim-tree/nvim-web-devicons
+(plugin+ nvim-tree/nvim-web-devicons
  {:lazy true
   :config #(let [material (require :material-icons)
                  nvim-web-devicons (require :nvim-web-devicons)

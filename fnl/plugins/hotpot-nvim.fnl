@@ -1,4 +1,4 @@
-(import-macros {: plugin!} :macros)
+(import-macros {: plugin+} :macros)
 
-(plugin! rktjmp/hotpot.nvim
+(plugin+ rktjmp/hotpot.nvim
  {:lazy true :opts {}})

@@ -1,8 +1,8 @@
-(import-macros {: let! : set! : plugin!} :macros)
+(import-macros {: let! : set! : plugin+} :macros)
 
 (local icons (require :icons))
 
-(plugin! saghen/blink.cmp
+(plugin+ saghen/blink.cmp
  {:dependencies [:saghen/blink.lib :rafamadriz/friendly-snippets :nvim-tree/nvim-web-devicons :folke/snacks.nvim]
   :event [:InsertEnter :CmdlineEnter]
   :init (fn []

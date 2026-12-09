@@ -1,4 +1,4 @@
-(import-macros {: plugin! : command! : custom-set-face!} :macros)
+(import-macros {: plugin+ : command! : custom-set-face!} :macros)
 
 (local icons (require :icons))
 
@@ -8,7 +8,7 @@
       replace-icon icons.common.regex
       search-icon (.. icons.common.search " ")
       input-icon (.. icons.common.input " ")]
- (plugin! folke/noice.nvim
+ (plugin+ folke/noice.nvim
   {:event [:VeryLazy :CmdlineEnter]
    :dependencies [:MunifTanjim/nui.nvim :rcarriga/nvim-notify]
    :opts {:format {}

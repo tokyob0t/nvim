@@ -1,4 +1,4 @@
-(import-macros {: set! : plugin! : autocmd! : bool?} :macros)
+(import-macros {: set! : plugin+ : autocmd! : bool?} :macros)
 
 (local icons (require :icons))
 (local vim-mode (require :vim-mode))
@@ -194,7 +194,7 @@
         (let [{: buffer_matches} (require :heirline.conditions)]
          (not (buffer_matches {:filetype excluded_filetypes :buftype excluded-buftypes}))))))))
 
-(plugin! rebelot/heirline.nvim
+(plugin+ rebelot/heirline.nvim
  {:event :UiEnter
   :init #(let [redrawtabline (vim.schedule_wrap vim.cmd.redrawtabline)
                count-buffers #(length (icollect [_ buf (ipairs (vim.api.nvim_list_bufs))]

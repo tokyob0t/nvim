@@ -1,6 +1,6 @@
-(import-macros {: command! : plugin! : let!} :macros)
+(import-macros {: command! : plugin+ : let!} :macros)
 
-(plugin! :stevearc/conform.nvim
+(plugin+ :stevearc/conform.nvim
  {:cmd :ConformInfo
   :event :BufWritePre
   :init (fn []

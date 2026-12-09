@@ -1,6 +1,6 @@
-(import-macros {: plugin!} :macros)
+(import-macros {: plugin+} :macros)
 
-(plugin! kevinhwang91/nvim-ufo
+(plugin+ kevinhwang91/nvim-ufo
  {:dependencies [:kevinhwang91/promise-async]
   :event :BufReadPost
   :keys [[:fc :<cmd>foldclose<CR>]

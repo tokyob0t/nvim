@@ -1,8 +1,8 @@
-(import-macros {: plugin!} :macros)
+(import-macros {: plugin+} :macros)
 
 (local icons (require :icons))
 
-(plugin! SmiteshP/nvim-navic
+(plugin+ SmiteshP/nvim-navic
  {:event :LspAttach
   :opts {:highlight true
          :icons icons.kinds

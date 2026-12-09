@@ -548,7 +548,7 @@
    (fd#:close)
    (string.sub d# 1 (- (length d#) 1))))
 
-(λ plugin! [repo ?spec]
+(λ plugin+ [repo ?spec]
  "Build a lazy.nvim plugin spec, taking the repo as the first positional
   argument instead of the numeric index 1.
 
@@ -558,8 +558,8 @@
 
   Example of use:
   ```fennel
-  (plugin! kevinhwang91/nvim-ufo {:event :BufReadPost})
-  (plugin! :folke/noice.nvim {:event :VeryLazy})
+  (plugin+ kevinhwang91/nvim-ufo {:event :BufReadPost})
+  (plugin+ :folke/noice.nvim {:event :VeryLazy})
   ```
   That compiles to:
   ```fennel
@@ -588,7 +588,7 @@
  : autocmd!
  : augroup!
  : clear!
- : plugin!
+ : plugin+
  : nil?
  : str?
  : bool?

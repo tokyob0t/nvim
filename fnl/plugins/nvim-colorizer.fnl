@@ -1,6 +1,6 @@
-(import-macros {: plugin!} :macros)
+(import-macros {: plugin+} :macros)
 
-(plugin! catgoose/nvim-colorizer.lua
+(plugin+ catgoose/nvim-colorizer.lua
  {:event :BufReadPre
   :opts {:lazy_load true
          :user_commands false

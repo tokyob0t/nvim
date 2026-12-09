@@ -1,4 +1,4 @@
-(import-macros {: plugin!} :macros)
+(import-macros {: plugin+} :macros)
 
 (local icons (require :icons))
 
@@ -41,7 +41,7 @@
         (button (.. icons.common.lazy "  Lazy") "SPC l" :<cmd>Lazy<CR>)
         (button (.. icons.common.plugin "  Mason  ") "SPC m" :<cmd>Mason<CR>)]})
 
-(plugin! goolord/alpha-nvim
+(plugin+ goolord/alpha-nvim
  {:event :VimEnter
   :config #(let [profile (require :modules.profile)
                  alpha (require :alpha)

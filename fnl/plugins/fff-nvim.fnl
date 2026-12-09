@@ -1,8 +1,8 @@
-(import-macros {: command! : plugin! : custom-set-face!} :macros)
+(import-macros {: command! : plugin+ : custom-set-face!} :macros)
 
 (local icons (require :icons))
 
-(plugin! dmtrKovalenko/fff
+(plugin+ dmtrKovalenko/fff
  {:build #(let [download (require :fff.download)]
            (download:download_or_build_binary))
   :dependencies [:folke/snacks.nvim :nvim-treesitter/nvim-treesitter]

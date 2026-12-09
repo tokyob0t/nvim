@@ -1,6 +1,6 @@
-(import-macros {: autocmd! : plugin!} :macros)
+(import-macros {: autocmd! : plugin+} :macros)
 
-(plugin! nvim-treesitter/nvim-treesitter
+(plugin+ nvim-treesitter/nvim-treesitter
  {:event [:BufReadPre :BufNewFile]
   :cmd [:TSInstall :TSInstallFromGrammar :TSUpdate :TSUninstall :TSLog]
   :build ":TSUpdate"

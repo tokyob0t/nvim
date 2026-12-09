@@ -1,10 +1,10 @@
-(import-macros {: plugin!} :macros)
+(import-macros {: plugin+} :macros)
 
 (local default-capabilities
  {:textDocument {:completion {:completionItem {:snippetSupport true}}
                  :foldingRange {:dynamicRegistration false :lineFoldingOnly true}}})
 
-(plugin! neovim/nvim-lspconfig
+(plugin+ neovim/nvim-lspconfig
  {:dependencies [:saghen/blink.cmp]
   :event [:BufReadPre :BufNewFile]
   :config #(let [servers (require :servers)
