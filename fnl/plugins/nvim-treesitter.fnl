@@ -5,9 +5,7 @@
   :cmd [:TSInstall :TSInstallFromGrammar :TSUpdate :TSUninstall :TSLog]
   :build ":TSUpdate"
   :init (fn []
-         (autocmd! FileType * `(do
-                                (pcall vim.treesitter.start)
-                                nil)))
+         (autocmd! FileType * `(local (_ _) (pcall vim.treesitter.start))))
   :config #(let [ts (require :nvim-treesitter)
                  parsers (require :parsers)]
             (ts.install parsers))})

@@ -1,4 +1,4 @@
-(import-macros {: plugin+ : command! : custom-set-face!} :macros)
+(import-macros {: command! : custom-set-face! : plugin+} :macros)
 
 (local icons (require :icons))
 

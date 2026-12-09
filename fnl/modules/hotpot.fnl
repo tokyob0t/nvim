@@ -1,4 +1,5 @@
 (import-macros {: autocmd! : command!} :macros)
+
 (local install-plugin (require :utils.installPlugin))
 
 ;; hotpot is lazy: the compiler only loads when something has to be compiled

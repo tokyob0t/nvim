@@ -8,7 +8,7 @@
 
 ;; config modules: the direct children of modules.* (lazy, settings, ...)
 (fn modules []
- (icollect [_ {: name : ms} (ipairs (records))]
+ (icollect [_ {: ms : name} (ipairs (records))]
   (let [module (and (not= name :modules.profile) (name:match "^modules%.([^%.]+)$"))]
    (if module {:name module : ms}))))
 
@@ -63,15 +63,15 @@
   (table.insert lines (string.format "cached     %7d modules" (cached-count)))
   (table.insert lines "")
   (table.insert lines :modules)
-  (each [_ {: name : ms} (ipairs (modules))]
+  (each [_ {: ms : name} (ipairs (modules))]
    (table.insert lines (string.format "  %-14s %7.2f ms" name ms)))
   (table.insert lines "")
   (table.insert lines :requires)
-  (each [_ {: name : ms} (ipairs (requires 12))]
+  (each [_ {: ms : name} (ipairs (requires 12))]
    (table.insert lines (string.format "  %-26s %7.2f ms" name ms)))
   (table.insert lines "")
   (table.insert lines :plugins)
-  (each [_ {: name : ms} (ipairs (slow-plugins 8))]
+  (each [_ {: ms : name} (ipairs (slow-plugins 8))]
    (table.insert lines (string.format "  %-26s %7.2f ms" name ms)))
   (let [width (accumulate [w 34 _ line (ipairs lines)] (math.max w (vim.fn.strdisplaywidth line)))
         height (length lines)
