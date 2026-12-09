@@ -1,13 +1,12 @@
-(import-macros {: let! : set! : plugin+} :macros)
+(import-macros {: let! : plugin+ : set!} :macros)
 
 (local icons (require :icons))
 
 (plugin+ saghen/blink.cmp
- {:dependencies [:saghen/blink.lib :rafamadriz/friendly-snippets :nvim-tree/nvim-web-devicons :folke/snacks.nvim]
+ {:dependencies [:saghen/blink.lib :rafamadriz/friendly-snippets :tokyob0t/nvim-material-icon :folke/snacks.nvim]
   :event [:InsertEnter :CmdlineEnter]
   :init (fn []
          (set! completeopt [:menu :menuone :noselect]))
-  :opts_extend [:sources.default]
   :opts {:fuzzy {:implementation :lua}
          :sources {:default [:lsp :path :snippets :buffer]}
          :appearance {:kind_icons icons.kinds :nerd_font_variant :mono}
