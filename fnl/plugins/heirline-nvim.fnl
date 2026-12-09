@@ -1,4 +1,4 @@
-(import-macros {: set! : plugin+ : autocmd! : bool?} :macros)
+(import-macros {: autocmd! : bool? : plugin+ : set!} :macros)
 
 (local icons (require :icons))
 (local vim-mode (require :vim-mode))
@@ -39,7 +39,7 @@
              (.. (string.rep " " pad) title (string.rep " " pad)))})
 
 (fn buffers []
- (let [{: pathshorten : fnamemodify : bufname} vim.fn]
+ (let [{: bufname : fnamemodify : pathshorten} vim.fn]
   {:init (fn [{: bufferline &as self}]
           (let [{: make_buflist} (require :heirline.utils)]
            (set self.bufferlines (self:new (make_buflist bufferline) 1))))
@@ -77,10 +77,14 @@
         :hl "Normal"}
   (tset 1 {:hl (fn [{: icon-color}] {:fg icon-color})
            :provider (fn [{: icon}]
-                      (if icon (.. icon " ")))})
+                      (if icon (.. icon " ")))
+           :condition (fn [{: filename}]
+                       (not= filename ""))})
   (tset 2 {:hl "Normal"
            :provider (fn [{: filename}]
-                      (if (not= filename "") (.. filename " ")))})
+                      (if (not= filename "") (.. filename " ")))
+           :condition (fn [{: filename}]
+                       (not= filename ""))})
   (tset 3 {:hl "NavicSeparator"
            :update "CursorMoved"
            :provider (.. icons.common.chevron_right " ")
@@ -120,7 +124,7 @@
           (set [self.in-a-file? self.filename] [in-a-file? filename])))
   :update [:BufEnter :BufWinEnter :BufModifiedSet :BufWritePost :OptionSet]
   :highlight :Normal
-  :provider (fn [{: in-a-file? : filename}]
+  :provider (fn [{: filename : in-a-file?}]
              (if in-a-file?
                  (.. " " filename)))})
 
@@ -185,7 +189,7 @@
   :hl :Normal
   :update [:CursorMoved :CursorMovedI :CmdlineLeave :BufEnter]})
 
-(fn Bar [{: excluded-filetypes : excluded-buftypes} ...]
+(fn Bar [{: excluded-buftypes : excluded-filetypes} ...]
  (doto [...]
   (tset :static {:excluded_filetypes excluded-filetypes})
   (tset :condition
@@ -202,8 +206,8 @@
                                            buf)))]
           (set! showtabline 0)
           (autocmd! [BufEnter TabEnter BufAdd BufDelete BufModifiedSet BufWritePost] *
-           `(do
-             (set! showtabline (if (>= (count-buffers) 2) 2 0))
+           `(let [more-than-one? (>= (count-buffers) 2)]
+             (set! showtabline (if more-than-one? 2 0))
              (redrawtabline))))
   :opts {:tabline (Bar {}   ;
                    (offset) ;
