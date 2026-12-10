@@ -2,7 +2,7 @@ if vim.g.vscode then
     return
 end
 
-vim.g.mapleader = ' '
+require('utils.startupProfile').install()
+require('utils.hotpotBoot').setup()
 
-require('globals')
 require('modules')

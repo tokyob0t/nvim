@@ -4,9 +4,18 @@ return {
     ruff = {}, -- Python
     -- pylsp = {},
     jedi_language_server = {},
+
+    clojure_lsp = {},
     jsonls = {}, -- JSON
     ts_ls = {}, -- TypeScript/JavaScript
-    astro = {},
+    svelte = {},
+    astro = {
+        init_options = {
+            typescript = {
+                -- tsdk = vim.fn.getcwd() .. '/node_modules/typescript/lib',
+            },
+        },
+    },
     biome = {},
     emmet_language_server = {
         init_options = { showSuggestionsAsSnippets = true },
@@ -17,6 +26,9 @@ return {
     -- lua_ls = {},              -- Lua
     emmylua_ls = {},
     fennel_ls = {},
+    teal_ls = {}, -- Teal
+    -- swiftlint = {},
+    -- sourcekit = {},
     qmlls = {
         on_init = function(client)
             vim.lsp.semantic_tokens.enable(false, {
@@ -24,6 +36,7 @@ return {
             })
         end,
     },
+    -- bacon_ls = {},
     rust_analyzer = {}, -- Rust
     -- perlpls = {}, -- Perl
     marksman = {}, -- Markdown
