@@ -1,3 +1,5 @@
+local icons = require('icons')
+
 return {
     ['\19'] = 'SB',
     ['\22'] = '**',
@@ -30,6 +32,6 @@ return {
     ['r?'] = 'r',
     rm = 'r',
     s = 'S',
-    t = ' ',
+    t = icons.common.terminal_insert .. ' ',
     v = '**',
 }

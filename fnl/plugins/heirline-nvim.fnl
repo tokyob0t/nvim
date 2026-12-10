@@ -1,4 +1,4 @@
-(import-macros {: autocmd! : bool? : plugin+ : set!} :macros)
+(import-macros {: autocmd! : bool? : plugin+ : return : set!} :macros)
 
 (local icons (require :icons))
 (local vim-mode (require :vim-mode))
@@ -22,13 +22,13 @@
               (local win (-> (vim.api.nvim_tabpage_list_wins 0)
                              (. 1)))
               (when (not win)
-               (lua "return false"))
+               (return false))
               (local bufnr (vim.api.nvim_win_get_buf win))
               (when (not (vim.api.nvim_buf_is_valid bufnr))
-               (lua "return false"))
+               (return false))
               (local nvim-tree? (= (. vim.bo bufnr :filetype) :NvimTree))
               (when (not nvim-tree?)
-               (lua "return false"))
+               (return false))
               (set self.winid win)
               true)
   :hl :TabLineSel
@@ -199,6 +199,8 @@
          (let [{: buffer_matches} (require :heirline.conditions)]
           (not (buffer_matches {:filetype excluded_filetypes :buftype excluded-buftypes})))))))))
 
+(local git-format (.. "(" icons.common.branch " " icons.common.bullet " #%s)"))
+
 (plugin+ rebelot/heirline.nvim
  {:event :UiEnter
   :init #(let [redrawtabline (vim.schedule_wrap vim.cmd.redrawtabline)
@@ -219,7 +221,7 @@
          :statusline (Bar {:excluded-filetypes EXCLUDED_FILETYPES :global? true} ;
                       (mode)                                                     ; 
                       (fileinfo)                                                 ;
-                      (git-branch {:format "(λ • #%s)"})                      ;
+                      (git-branch {:format git-format})                          ;
                       {:provider "%="}                                           ;
                       (diagnostics)                                              ;
                       (filetype)                                                 ;

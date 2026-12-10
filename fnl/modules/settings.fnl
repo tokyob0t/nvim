@@ -1,5 +1,7 @@
 (import-macros {: let! : set!} :macros)
 
+(local icons (require :icons))
+
 ;; mason owns the LSP binaries but loads lazily now, so put them on PATH here
 (let [bin (.. (vim.fn.stdpath :data) :/mason/bin)]
  (when (= 1 (vim.fn.isdirectory bin))
@@ -52,6 +54,10 @@
 (let! neovide_padding_right 38)
 (let! neovide_padding_bottom 20)
 
-(set! fillchars {:diff "╱" :eob " " :horiz " " :msgsep "─" :vert " "})
+(set! fillchars+ {:diff icons.ui.diff :eob " " :horiz " " :msgsep icons.ui.msgsep :vert " "})
 
-(set! listchars {:extends "»" :nbsp "␣" :precedes "«" :tab " ──" :trail "·"})
+(set! listchars {:extends icons.ui.extends
+                 :nbsp icons.ui.nbsp
+                 :precedes icons.ui.precedes
+                 :tab icons.ui.tab
+                 :trail icons.ui.trail})

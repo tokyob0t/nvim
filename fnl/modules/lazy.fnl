@@ -1,3 +1,5 @@
+(import-macros {: return} :macros)
+
 (local icons (require :icons))
 
 (local install-plugin (require :utils.installPlugin))
@@ -17,12 +19,12 @@
  (let [bundle (require :utils.specsBundle)
        specs (bundle.load)]
   (when specs
-   (lua "return specs"))
+   (return specs))
   (let [names (bundle.names)
         no-names? (= 0 (length names))]
    (when no-names?
     (vim.notify "No compiled plugin specs, run :HotpotSync" LogLevel.ERROR)
-    (lua "return {}"))
+    (return {}))
    (icollect [_ mod (ipairs names)]
     (let [(ok? plugin) (pcall require mod)]
      (if ok? plugin (vim.notify (.. "Failed to load plugin '" mod "':\n" plugin) LogLevel.ERROR)))))))

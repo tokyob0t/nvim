@@ -23,9 +23,11 @@
  (type? :boolean x))
 
 (fn true? [x]
+ "Returns true if the given value is true, false otherwise."
  (and (bool? x) (= true x)))
 
 (fn false? [x]
+ "Returns true if the given value is false, false otherwise."
  (and (bool? x) (= false x)))
 
 (fn ->bool [x]
@@ -119,6 +121,38 @@
        prefix (or options.prefix "")
        suffix (or options.suffix "")]
   (sym (.. prefix (crypt.djb2 (view x)) suffix))))
+
+(λ return [...]
+ "Return values from the enclosing function using raw Lua, so it can be used
+  anywhere a Lua `return` statement is valid, such as inside `when`, `if` or
+  `case` branches.
+  Accepts a single expression, `(values a b)` or multiple expressions:
+  ```fennel
+  (when (not ok?) (return false))
+  (when done? (return (values 1 2)))
+  (when failed? (return {:my-value 10}))
+  ```"
+ (let [args [...]
+       first-arg (. args 1)
+       values? (and (= 1 (length args)) (list? first-arg) (= `values (car first-arg)))
+       exprs (if values?
+                 (let [out []]
+                  (each [i expr (ipairs first-arg)]
+                   (when (> i 1)
+                    (table.insert out expr)))
+                  out)
+                 args)]
+  (if (= 0 (length exprs))
+      `(lua "do return end")
+      (let [bindings []
+            names []]
+       (each [i expr (ipairs exprs)]
+        (let [name (gensym-checksum [i (view expr)] {:prefix "__return_"})]
+         (table.insert bindings name)
+         (table.insert bindings expr)
+         (table.insert names (->str name))))
+       `(let [,(unpack bindings)]
+         (lua ,(.. "do return " (table.concat names ", ") " end")))))))
 
 (λ vlua [x]
  "Return a symbol mapped to `v:lua.%s()` where `%s` is the symbol."
@@ -575,7 +609,8 @@
   (assert-compile (or (nil? ?spec) (table? ?spec)) "expected table for spec" ?spec)
   `(doto (or ,?spec {}) (tset 1 ,repo))))
 
-{: expr->str
+{: return
+ : expr->str
  : extend-fn
  : vlua
  : colorscheme

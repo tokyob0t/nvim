@@ -33,13 +33,14 @@
 
 (set default.header {:opts {:hl :Comment :position :center} :type :text :val default.ascii})
 
-(set default.buttons {:opts {:spacing 1}
-                      :type :group
-                      :val [(button (.. icons.common.search "  Find Files") "    SPC ." :<cmd>FFFindFiles<CR>)
-                            (button (.. icons.common.regex "  Find Word") "    SPC ," :<cmd>FFFuzzySearch<CR>)
-                            (button (.. icons.common.lazy "  Lazy") "SPC l" :<cmd>Lazy<CR>)
-                            (button (.. icons.common.plugin "  Mason") "SPC m" :<cmd>Mason<CR>)
-                            (button (.. "" "  Keymaps") "SPC ?" :<cmd>WhichKey<CR>)]})
+(set default.buttons
+ {:opts {:spacing 1}
+  :type :group
+  :val [(button (.. icons.common.search "  Find Files") "    SPC ." :<cmd>FFFindFiles<CR>)
+        (button (.. icons.common.regex "  Find Word") "    SPC ," :<cmd>FFFuzzySearch<CR>)
+        (button (.. icons.common.lazy "  Lazy") "SPC l" :<cmd>Lazy<CR>)
+        (button (.. icons.common.plugin "  Mason") "SPC m" :<cmd>Mason<CR>)
+        (button (.. icons.common.palette "  Keymaps") "SPC ?" :<cmd>WhichKey<CR>)]})
 
 (plugin+ goolord/alpha-nvim
  {:event :VimEnter
