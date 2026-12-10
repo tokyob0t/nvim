@@ -16,6 +16,8 @@
 (set! nowrap)
 (set! cursorline)
 (set! statuscolumn "%C %s%l ")
+;; a single statusline across the bottom, so the sidebar cannot hide it
+(set! laststatus 3)
 (set! splitright)
 (set! splitbelow)
 (set! expandtab)

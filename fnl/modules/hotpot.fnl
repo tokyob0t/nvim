@@ -1,7 +1,7 @@
 (import-macros {: autocmd! : command!} :macros)
-
 (local install-plugin (require :utils.installPlugin))
 
+(local LogLevel vim.log.levels)
 ;; hotpot is lazy: the compiler only loads when something has to be compiled
 
 (fn sync! []
@@ -16,7 +16,7 @@
  (when (not package.loaded.hotpot)
   (let [(ok? err) (pcall sync!)]
    (when (not ok?)
-    (vim.notify (.. "hotpot sync failed: " (tostring err)) vim.log.levels.ERROR)))))
+    (vim.notify (.. "hotpot sync failed: " (tostring err)) LogLevel.ERROR)))))
 
 (autocmd! BufWritePost [*.fnl *.fnlm] `(sync-on-save!) {:desc "Compile fennel into the hotpot cache"})
 

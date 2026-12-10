@@ -189,14 +189,15 @@
   :hl :Normal
   :update [:CursorMoved :CursorMovedI :CmdlineLeave :BufEnter]})
 
-(fn Bar [{: excluded-buftypes : excluded-filetypes} ...]
+(fn Bar [{: excluded-buftypes : excluded-filetypes : global?} ...]
  (doto [...]
   (tset :static {:excluded_filetypes excluded-filetypes})
   (tset :condition
    (if (or excluded-filetypes excluded-buftypes)
        (fn [{: excluded_filetypes}]
-        (let [{: buffer_matches} (require :heirline.conditions)]
-         (not (buffer_matches {:filetype excluded_filetypes :buftype excluded-buftypes}))))))))
+        (or global?
+         (let [{: buffer_matches} (require :heirline.conditions)]
+          (not (buffer_matches {:filetype excluded_filetypes :buftype excluded-buftypes})))))))))
 
 (plugin+ rebelot/heirline.nvim
  {:event :UiEnter
@@ -215,13 +216,13 @@
          :winbar (Bar {:excluded-filetypes EXCLUDED_FILETYPES} ;
                   {:provider "     "}                          ;
                   (navic))
-         :statusline (Bar {:excluded-filetypes EXCLUDED_FILETYPES} ;
-                      (mode)                                       ; 
-                      (fileinfo)                                   ;
-                      (git-branch {:format "(λ • #%s)"})        ;
-                      {:provider "%="}                             ;
-                      (diagnostics)                                ;
-                      (filetype)                                   ;
+         :statusline (Bar {:excluded-filetypes EXCLUDED_FILETYPES :global? true} ;
+                      (mode)                                                     ; 
+                      (fileinfo)                                                 ;
+                      (git-branch {:format "(λ • #%s)"})                      ;
+                      {:provider "%="}                                           ;
+                      (diagnostics)                                              ;
+                      (filetype)                                                 ;
                       (cursor-position))
          :opts {:disable_winbar_cb (fn [{: buf}]
                                     (let [{: buffer_matches} (require :heirline.conditions)]

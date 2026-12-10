@@ -4,6 +4,7 @@
 
 (local lazy (install-plugin :lazy :folke/lazy.nvim :stable))
 
+(local LogLevel vim.log.levels)
 ;; set by init.lua when it boots from the hotpot cache; the fallback matches
 ;; where hotpot writes compiled output for a config-root context
 (local destination (or (. vim.g :hotpot_cache_dir)
@@ -20,11 +21,11 @@
   (let [names (bundle.names)
         no-names? (= 0 (length names))]
    (when no-names?
-    (vim.notify "No compiled plugin specs, run :HotpotSync" vim.log.levels.ERROR)
+    (vim.notify "No compiled plugin specs, run :HotpotSync" LogLevel.ERROR)
     (lua "return {}"))
    (icollect [_ mod (ipairs names)]
     (let [(ok? plugin) (pcall require mod)]
-     (if ok? plugin (vim.notify (.. "Failed to load plugin '" mod "':\n" plugin) vim.log.levels.ERROR)))))))
+     (if ok? plugin (vim.notify (.. "Failed to load plugin '" mod "':\n" plugin) LogLevel.ERROR)))))))
 
 (lazy.setup {:change_detection {:enabled false}
              :checker {:enabled true :notify false}
