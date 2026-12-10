@@ -32,10 +32,10 @@
 
 ;; loads the profiler early so its VimEnter/UIEnter hooks are registered
 ;; before the dashboard asks for the numbers
-(require :modules.profile)
 (require :modules.hotpot)
+(require :modules.profile)
 
+(require :modules.editor)
+(require :modules.keymaps)
 (require :modules.lazy)
 (require :modules.settings)
-(require :modules.keymaps)
-(require :modules.editor)
