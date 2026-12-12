@@ -8,6 +8,7 @@
   :init (fn []
          (set! completeopt [:menu :menuone :noselect]))
   :opts {:fuzzy {:implementation :lua}
+         :signature {:enabled true}
          :sources {:default [:lsp :path :snippets :buffer]}
          :appearance {:kind_icons icons.kinds :nerd_font_variant :mono}
          :keymap {:preset :enter ;

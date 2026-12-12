@@ -11,7 +11,7 @@
  `(diagnostic.config {:float {:show_header false :source true}
                       :severity_sort true
                       :underline {:severity {:min Severity.INFO}}
-                      :update_in_insert false
+                      :update_in_insert true
                       :virtual_lines false
                       :virtual_text {:prefix "#"}
                       :signs {:severity {:min Severity.INFO}

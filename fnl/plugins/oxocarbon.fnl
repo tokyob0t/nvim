@@ -12,5 +12,6 @@
           (let! colors_name :oxocarbon)
           (let [{: oxocarbon} (require :oxocarbon)]
            (custom-set-face! :WinBar [] {:bg oxocarbon.none})
+           (custom-set-face! :WinBarNC [] {:bg oxocarbon.none})
            (custom-set-face! :StatusLineDiagnosticWarn [:bold] {:fg oxocarbon.base14 :bg oxocarbon.base00})
            (custom-set-face! :StatusLineDiagnosticError [:bold] {:fg oxocarbon.base08 :bg oxocarbon.base00})))})

@@ -1,4 +1,4 @@
-(import-macros {: autocmd! : bool? : plugin+ : return : set!} :macros)
+(import-macros {: autocmd! : bool? : custom-set-face! : plugin+ : return : set!} :macros)
 
 (local icons (require :icons))
 (local vim-mode (require :vim-mode))

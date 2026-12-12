@@ -92,6 +92,7 @@ function M.start_ms()
         return start_ns / 1e6
     end
     local t0 = vim.g.startup_t0 or vim.g['startup-t0']
+
     return t0 and (t0 / 1e6) or nil
 end
 

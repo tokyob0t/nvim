@@ -37,7 +37,13 @@ return {
         end,
     },
     -- bacon_ls = {},
-    rust_analyzer = {}, -- Rust
+    rust_analyzer = { -- Rust
+        settings = {
+            ['rust-analyzer'] = {
+                diagnostics = { experimental = { enable = true } },
+            },
+        },
+    },
     -- perlpls = {}, -- Perl
     marksman = {}, -- Markdown
     -- vala_ls = {}, -- Vala
