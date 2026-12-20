@@ -39,3 +39,4 @@
 (require :modules.keymaps)
 (require :modules.lazy)
 (require :modules.settings)
+(require :modules.tools.antifennel)
